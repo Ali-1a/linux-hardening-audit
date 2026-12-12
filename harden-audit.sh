@@ -50,6 +50,7 @@ line() { printf '%s\n' "--------------------------------------------------------
 # ---- helpers --------------------------------------------------------------
 have()      { command -v "$1" >/dev/null 2>&1; }
 read_kv()   { grep -Ei "^\s*$2\b" "$1" 2>/dev/null | tail -n1 | awk '{print $2}'; }
+lc()        { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }  # portable lowercase (works on bash 3.2 / macOS)
 
 # ==========================================================================
 # 1. SSH hardening
@@ -61,13 +62,13 @@ check_ssh() {
     return
   fi
   local root; root=$(read_kv "$f" PermitRootLogin)
-  if [ "${root,,}" = "no" ]; then
+  if [ "$(lc "$root")" = "no" ]; then
     record PASS SSH "Root login over SSH disabled" "PermitRootLogin $root" ""
   else
     record FAIL SSH "Root login over SSH allowed" "PermitRootLogin=${root:-default(yes)}" "Set 'PermitRootLogin no' in $f and reload sshd"
   fi
   local pw; pw=$(read_kv "$f" PasswordAuthentication)
-  if [ "${pw,,}" = "no" ]; then
+  if [ "$(lc "$pw")" = "no" ]; then
     record PASS SSH "Password auth disabled (keys only)" "PasswordAuthentication $pw" ""
   else
     record WARN SSH "Password authentication enabled" "PasswordAuthentication=${pw:-default(yes)}" "Prefer key-based auth: 'PasswordAuthentication no'"

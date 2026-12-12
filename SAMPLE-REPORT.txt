@@ -1,0 +1,49 @@
+
+  Linux Security Hardening Audit
+----------------------------------------------------------------------
+  Host   : vm
+  System : Ubuntu 24.04.5 LTS
+  Date   : 2026-12-12 15:40:17
+----------------------------------------------------------------------
+
+SSH
+  [ WARN ]  sshd_config not found
+          No /etc/ssh/sshd_config on this host
+          ↳ fix: Install/enable OpenSSH only if remote access is required
+
+ACCOUNTS
+  [ WARN ]  No password aging policy
+          PASS_MAX_DAYS=99999
+          ↳ fix: Set PASS_MAX_DAYS to 365 or less in /etc/login.defs
+  [ PASS ]  root is the only UID 0 account
+  [ PASS ]  No accounts with empty password
+
+FIREWALL
+  [ FAIL ]  No active host firewall detected
+          ↳ fix: Enable ufw ('ufw enable') or firewalld and default-deny inbound
+
+KERNEL
+  [ WARN ]  ICMP redirects accepted
+          accept_redirects=1
+          ↳ fix: Set net.ipv4.conf.all.accept_redirects=0
+  [ WARN ]  Reverse-path filtering off
+          rp_filter=0
+          ↳ fix: Set net.ipv4.conf.all.rp_filter=1
+  [ PASS ]  ASLR fully enabled
+          randomize_va_space=2
+
+FILES
+  [ PASS ]  /etc/shadow permissions restricted
+          mode=640
+  [ PASS ]  No world-writable files in system dirs
+
+UPDATES
+  [ PASS ]  No pending package upgrades
+
+SERVICES
+  [ PASS ]  No telnet/rsh/rlogin services enabled
+
+----------------------------------------------------------------------
+  Summary : 7 PASS   4 WARN   1 FAIL   (score 58%)
+----------------------------------------------------------------------
+

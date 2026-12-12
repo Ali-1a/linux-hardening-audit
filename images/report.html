@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><title>Hardening Audit — vm</title>
+<style>body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:#0f1419;color:#e6e6e6;margin:0;padding:32px}h1{font-size:20px;margin:0 0 4px}.sub{color:#8b98a5;margin-bottom:20px}.sec{margin:22px 0 6px;font-weight:700;color:#4aa8ff;letter-spacing:.3px}.row{display:flex;gap:10px;padding:7px 10px;border-radius:7px;align-items:flex-start}.row:nth-child(even){background:#161b22}.tag{font:700 11px monospace;padding:2px 8px;border-radius:5px;white-space:nowrap}.PASS{background:#133a1e;color:#4ade80}.WARN{background:#3a2e12;color:#fbbf24}.FAIL{background:#3a1515;color:#f87171}.d{color:#8b98a5;font-size:12px}.fix{color:#4aa8ff;font-size:12px}.bar{height:10px;border-radius:6px;background:#222;overflow:hidden;margin:10px 0 2px}.fill{height:100%;background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80)}.sum{margin-top:18px;font-weight:700}</style>
+<h1>Linux Security Hardening Audit</h1><div class=sub>Host <b>vm</b> &middot; 2026-12-12 15:38</div>
+<div class=bar><div class=fill style=width:58%></div></div><div class=sum>Score 58% &middot; 7 pass / 4 warn / 1 fail</div>
+<div class=sec>SSH</div>
+<div class=row><span class='tag WARN'>WARN</span><div><div>sshd_config not found</div>
+<div class=d>No /etc/ssh/sshd_config on this host</div>
+<div class=fix>&#8627; Install/enable OpenSSH only if remote access is required</div>
+</div></div>
+<div class=sec>ACCOUNTS</div>
+<div class=row><span class='tag WARN'>WARN</span><div><div>No password aging policy</div>
+<div class=d>PASS_MAX_DAYS=99999</div>
+<div class=fix>&#8627; Set PASS_MAX_DAYS to 365 or less in /etc/login.defs</div>
+</div></div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>root is the only UID 0 account</div>
+</div></div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>No accounts with empty password</div>
+</div></div>
+<div class=sec>FIREWALL</div>
+<div class=row><span class='tag FAIL'>FAIL</span><div><div>No active host firewall detected</div>
+<div class=fix>&#8627; Enable ufw ('ufw enable') or firewalld and default-deny inbound</div>
+</div></div>
+<div class=sec>KERNEL</div>
+<div class=row><span class='tag WARN'>WARN</span><div><div>ICMP redirects accepted</div>
+<div class=d>accept_redirects=1</div>
+<div class=fix>&#8627; Set net.ipv4.conf.all.accept_redirects=0</div>
+</div></div>
+<div class=row><span class='tag WARN'>WARN</span><div><div>Reverse-path filtering off</div>
+<div class=d>rp_filter=0</div>
+<div class=fix>&#8627; Set net.ipv4.conf.all.rp_filter=1</div>
+</div></div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>ASLR fully enabled</div>
+<div class=d>randomize_va_space=2</div>
+</div></div>
+<div class=sec>FILES</div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>/etc/shadow permissions restricted</div>
+<div class=d>mode=640</div>
+</div></div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>No world-writable files in system dirs</div>
+</div></div>
+<div class=sec>UPDATES</div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>No pending package upgrades</div>
+</div></div>
+<div class=sec>SERVICES</div>
+<div class=row><span class='tag PASS'>PASS</span><div><div>No telnet/rsh/rlogin services enabled</div>
+</div></div>
